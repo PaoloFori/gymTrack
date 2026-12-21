@@ -258,5 +258,15 @@ ACT["graf-r"] = function (d) {
   render();
 };
 
-SHEETS.graf = { html: grafHTML, save: closeSheet };
-SHEETS.pr = { html: prHTML, save: closeSheet };
+SHEETS.graf = {
+  html: grafHTML,
+  save: function () {
+    closeSheet();
+  }
+};
+SHEETS.pr = {
+  html: prHTML,
+  save: function () {
+    closeSheet();
+  }
+};
