@@ -151,7 +151,7 @@ function exLogs(ex) {
   var o = [];
   LOG.forEach(function (l) {
     (l.ex || []).forEach(function (e) {
-      if (sameEx(e, ex)) o.push({ ts: l.ts, sid: l.sid, sets: e.sets });
+      if (sameEx(e, ex)) o.push({ ts: l.ts, sid: l.sid, sets: e.sets, nota: e.nota || "" });
     });
   });
   return o;

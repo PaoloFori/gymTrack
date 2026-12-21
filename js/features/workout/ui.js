@@ -72,6 +72,14 @@ function vEx() {
           .join(" · ")
       : "Prima volta: inserisci i carichi.") +
     "</p></div>";
+  h +=
+    '<div class="card"><div class="field"><label for="xnote">Nota per questo esercizio' +
+    (e.prevNoteTs ? " (scritta il " + fd(e.prevNoteTs) + ")" : "") +
+    '</label><textarea id="xnote" rows="2" data-xn data-e="' +
+    ei +
+    '" placeholder="Es. sedile 4, presa stretta, cedimento alla 3ª serie">' +
+    esc(e.xnote || "") +
+    "</textarea></div></div>";
   h += '<div class="card"><div class="sets"><div class="h">Serie</div><div class="h">kg</div><div class="h">Rip</div><div class="h"></div>';
   var cnt = 0;
   e.sets.forEach(function (s, si) {

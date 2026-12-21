@@ -25,6 +25,15 @@ function lastEntry(exId, nome) {
   }
   return null;
 }
+function lastNote(exId, nome) {
+  for (var i = 0; i < LOG.length; i++) {
+    var e = LOG[i].ex || [];
+    for (var j = 0; j < e.length; j++)
+      if ((e[j].id === exId || (nome && e[j].nome && e[j].nome.toLowerCase() === nome.toLowerCase())) && e[j].nota)
+        return { ts: LOG[i].ts, nota: e[j].nota };
+  }
+  return null;
+}
 function prevTxt(en) {
   return en
     ? fd(en.ts) +

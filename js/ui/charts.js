@@ -223,7 +223,8 @@ function grafHTML() {
             return (x.w ? "R " : "") + kgf(num(x.kg)) + "×" + x.reps;
           })
           .join(" · ") +
-        "</span></div>";
+        "</span></div>" +
+        (q.nota ? '<div class="meta" style="margin:-2px 0 6px"><i>' + esc(q.nota) + "</i></div>" : "");
     });
   }
   b +=

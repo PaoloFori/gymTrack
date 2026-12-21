@@ -124,6 +124,7 @@ function startWorkout(id) {
     t0: Date.now(),
     ex: s.esercizi.map(function (e) {
       var le = lastEntry(e.id, e.nome),
+        ln = lastNote(e.id, e.nome),
         prev = le ? le.sets : null,
         n = Math.max(1, parseInt(e.serie, 10) || 3),
         r0 = (String(e.reps).match(/\d+/) || [""])[0],
@@ -147,6 +148,8 @@ function startWorkout(id) {
         riscal: e.riscal || 0,
         prev: prev,
         prevTs: le ? le.ts : 0,
+        xnote: ln ? ln.nota : "",
+        prevNoteTs: ln ? ln.ts : 0,
         sets: sets
       };
     })
@@ -216,7 +219,14 @@ function doFinish(k) {
         if (x.w) o.w = true;
         return o;
       });
-    if (sets.length) out.push({ id: e.id, nome: e.nome, sets: sets });
+    var xn = String(e.xnote || "")
+      .trim()
+      .slice(0, 300);
+    if (sets.length) {
+      var oe = { id: e.id, nome: e.nome, sets: sets };
+      if (xn) oe.nota = xn;
+      out.push(oe);
+    }
   });
   var a = attiva(),
     g0 = a ? progress(a) : null,
@@ -339,6 +349,12 @@ ACT["cancel-workout"] = function (d) {
   render();
 };
 
+HOOKS.input.push(function (t) {
+  if (t.dataset.xn === undefined || !session || !session.ex[t.dataset.e]) return false;
+  session.ex[t.dataset.e].xnote = t.value;
+  saveSess();
+  return true;
+});
 HOOKS.input.push(function (t) {
   if (!t.dataset.f || !session) return false;
   session.ex[t.dataset.e].sets[t.dataset.s][t.dataset.f] = t.value;
