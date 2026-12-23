@@ -22,7 +22,7 @@ function dietSheet() {
   if (/^(src|gen|genout)$/.test(k.step)) return dietSourceSheet(k);
   if (k.step === "pasti") {
     b +=
-      '<p class="meta" style="margin:0 0 8px">Ho trovato questi pasti. Togli la spunta a quelli che non fai e controlla l\'orario: serve a mostrarti cosa mangiare adesso e ai promemoria.</p>';
+      '<p class="meta" style="margin:0 0 8px">Ho trovato questi pasti. Togli la spunta a quelli che non fai e controlla l\'orario: serve a mostrarti cosa mangiare adesso.</p>';
     k.pasti.forEach(function (m) {
       var n = 0;
       m.piatti.forEach(function (p) {

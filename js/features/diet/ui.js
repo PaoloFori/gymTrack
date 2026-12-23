@@ -137,7 +137,7 @@ function vDieta() {
       '<div class="card"><p class="meta" style="margin:0">' +
       "Nessuna dieta corrente. Creane una nuova: può anche stare da sola, senza sessione." +
       "</p></div>";
-  h += '<button class="btn primary wide" data-act="d-new">+ Nuova dieta (JSON, IA o copia)</button>' + notifDietCard();
+  h += '<button class="btn primary wide" data-act="d-new">+ Nuova dieta (JSON, IA o copia)</button>';
   if (past.length) {
     h +=
       '<div class="card"><div class="row" style="margin-bottom:8px"><div class="meta grow" style="margin:0;font-weight:600">Diete passate</div><button class="btn small" data-act="sel-mode">' +
