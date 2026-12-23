@@ -18,7 +18,9 @@ function personaggio(a, g) {
   var h =
     '<div class="card"><div class="avstage">' +
     avatarSVG(a.tipo, { p: g.p, fat: g.fat, aura: g.aura, anim: dietOf(a) ? "diet" : "train" }, a) +
-    "</div>";
+    "</div>" +
+    '<div class="row" style="margin-top:12px"><span class="meta grow" style="margin:0;font-weight:600">Movimento</span><button class="btn small" data-act="edit-av">Cambia avatar</button></div>' +
+    movChips("set-mov", a.mov);
   h +=
     '<div class="row" style="margin-top:12px"><div class="lvl grow">' +
     lv +
@@ -188,7 +190,7 @@ function vSess() {
   var h =
     hdr(x.nome, x.obiettivo + " · " + fd(x.start) + " – " + fd(x.chiuseTs || endOf(x)) + " · " + x.giorni + " a settimana", true) +
     '<div class="stack"><div class="card"><div class="avstage">' +
-    avatarSVG(x.tipo, st, x) +
+    avatarSVG(x.tipo, Object.assign({ mov: x.mov }, st), x) +
     "</div>";
   h +=
     '<div class="row" style="margin-top:12px"><div class="lvl grow">' +

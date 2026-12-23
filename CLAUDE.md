@@ -54,7 +54,8 @@ S = {
   tema: { pal: "blu", mode: "auto|light|dark" }, lastBackup: ts
 }
 sessione = {
-  id, nome, tipo,               // tipo = avatar: umano|donna|gatto|cane|alieno|animale(orso)|lupo|gorilla|leone|toro
+  id, nome, tipo,               // tipo = avatar: una chiave di AV (constants.js); «animale» = orso, «kitsune» = volpe
+  mov,                          // movimento dell'avatar: curl|panca|squat|stacchi|corsa (assente = curl)
   start, mesi, giorni,          // inizio (ts), durata in mesi, allenamenti a settimana
   obiettivo,                    // Ipertrofia|Forza|Dimagrimento|Mantenimento|Ricomposizione
   altezza, eta, peso, chiusa, chiuseTs,
@@ -101,7 +102,7 @@ Una *variante* è un'alternativa completa del piatto; un *alimento* è una voce 
 - **Spesa** (`makeSpesa`): somma per nome+unità e raggruppa per reparto (`DC`); la lista mostra cosa comprare con «N volte · quantità di ogni cottura» (`spesaTimes`, legge `plan`; `pronto` = già cucinato nel pasto prima, `tot` = quantità totale cucinata). Nessuna marca consigliata.
 - **Orari e «Adesso»**: `mealTime(m)` (orario scelto o tipico per nome); `dayHTML` evidenzia nel giorno di oggi il pasto in corso (da 15 min prima a 90 dopo) o il prossimo.
 - **Scheda madre** = sessione e/o dieta: `isSolo`/`isCurDiet`/`curDiets()` (model.js); la Home mostra anche le diete correnti senza sessione, lo storico delle Sessioni anche quelle archiviate senza sessione.
-- **Promemoria** (`features/notify.js`, `S.notif`): acqua (litri, intervallo), pasti/spuntini della dieta corrente, allenamenti in ritardo (`trainMsg`). `notifTick()` ogni 30 s e al ritorno in primo piano; niente server, quindi solo con l'app aperta o appena in secondo piano.
+- **Avviso allenamenti** (`features/notify.js`, `S.notif.train`): se sei indietro con gli allenamenti (`trainMsg`), si attiva dal Profilo. `notifTick()` ogni 30 s e al ritorno in primo piano; niente server, quindi solo con l'app aperta o appena in secondo piano. La dieta non ha promemoria.
 - **Creazione dieta** (finestra `dieta`): `src` → `pasti` → `alim` (un pasto alla volta, `mi`) → `regole` (se il JSON non le ha le chiede, `RULEDEF`) → `pref` → `cucina`.
 
 ## JSON e IA
@@ -131,7 +132,11 @@ Le chiavi di `regole` sono quelle di `optKeys()` (carne, rossa, pesce, tonno, uo
 
 ## Avatar: gotcha
 
-- L'**aura** (`auraSVG`) dipende solo dai boost settimanali (`aura`), non dalla forma; forma ed evoluzione dipendono dal progresso (`avState`, `stageOf`).
+- Tutto il disegno è dentro `AVATAR` (`js/avatar/draw.js`), una funzione chiusa; il resto dell'app usa solo `avatarSVG(tipo, st, ctx)`.
+- L'**aura** dipende solo dai boost settimanali (`aura`), non dalla forma; sblocca fascia (1), cintura (3), mantello (5), corona (7). Forma ed evoluzione dipendono dal progresso (`stageOf`, `OB`).
+- **Movimenti**: nascono da funzioni del tempo `u` in [0,1) (`lift`, `dep`, `floorK`), campionate da `G()`/`partA()`. Per aggiungerne uno: chiave in `MOV` (constants.js), durata e posa ferma in `DUR`/`T0`, gambe in `legJ`, braccia in `tgt`, attrezzi in `sceneBack`/`sceneFront`.
+- **Nuovo personaggio**: voce in `AV`, tavolozza in `PAL`, proporzioni in `SP`, testa in `headHuman`/`headBeast`. Solo personaggi originali, non copie di opere protette.
+- Un avatar animato pesa 120–180 KB di SVG: animarne uno solo per schermata, miniature e griglie restano ferme.
 - Con `anim` le animazioni sono SMIL; restano ferme se l'utente ha «riduci movimento».
 - Le immagini in `docs/avatar-*.png` si rigenerano con una pagina di prova che chiama `avatarSVG` per obiettivo/specie/progresso.
 

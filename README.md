@@ -9,7 +9,7 @@ Si organizza in **sessioni** da 1 a 12 mesi: ogni sessione ha le sue schede, il 
 <img src="docs/7-calendario.png" width="200" alt="Calendario">
 </p>
 
-> Gli screenshot in `docs/` sono di una versione precedente dell'interfaccia.
+> Alcuni screenshot in `docs/` (allenamento, calendario) sono di una versione precedente dell'interfaccia.
 
 ## Come averla sul telefono
 
@@ -40,7 +40,7 @@ La barra in basso ha quattro schede; puoi anche **scorrere a destra e a sinistra
 
 ## Sessioni
 
-Quando ne crei una, l'app ti chiede peso, **obiettivo** (ipertrofia, forza, dimagrimento, mantenimento, ricomposizione), allenamenti a settimana, **durata (1–12 mesi)** e **avatar** (uomo, donna, orso, lupo, gorilla, leone, toro). Puoi anche:
+Quando ne crei una, l'app ti chiede peso, **obiettivo** (ipertrofia, forza, dimagrimento, mantenimento, ricomposizione), allenamenti a settimana, **durata (1–12 mesi)** e **avatar** con il suo movimento. Puoi anche:
 
 - **copiare una sessione esistente** (schede e impostazioni) come punto di partenza;
 - collegare subito una dieta (facoltativo);
@@ -91,14 +91,19 @@ Il piano rispetta le frequenze del JSON (es. pesce almeno 3 volte, carne al mass
 
 ## Avatar
 
+<p>
+<img src="docs/18-cambia-avatar.png" width="200" alt="Finestra per cambiare avatar e movimento">
+</p>
 
-Dieci avatar in stile cartoon: uomo, donna, **gatto, cane, alieno**, orso, lupo, gorilla, leone, toro. Ognuno ha la sua faccia (orecchie, muso, coda, antenne…) e un corpo che va da «completamente fuori obiettivo» a «obiettivo perfetto». [Evoluzione per obiettivo](docs/avatar-evoluzione.png) · [Tutte le specie, inizio e fine](docs/avatar-specie.png).
+Diciannove personaggi in stile anime: uomo, donna, ninja, samurai, oni, strega, vampiro, pugile, volpe (una coda in più a ogni evoluzione), mecha, slime, alieno, lupo, gorilla, orso, leone, toro, gatto, cane. Il corpo va da «completamente fuori obiettivo» a «obiettivo perfetto». [Evoluzione per obiettivo](docs/avatar-evoluzione.png) · [Tutti i personaggi, inizio e fine](docs/avatar-specie.png).
 
-- **Cresce a ogni allenamento** completato verso l'obiettivo: ipertrofia (magro → massiccio), forza (debole → bilanciere sopra la testa), dimagrimento (sovrappeso → asciutto, con sagoma sbiadita del punto di partenza e metro da sarta), mantenimento (fuori allenamento → medaglia), ricomposizione (morbido → tonico, con sagoma sbiadita).
+- **Movimento a scelta**: curl, panca piana, squat, stacchi da terra, tapis roulant. Si cambia dalla sessione in corso, sotto l'avatar.
+- **Cambia avatar**: sempre dalla sessione, scegli un altro personaggio quando vuoi. Forma, aura e allenamenti restano gli stessi.
+- **Cresce a ogni allenamento** completato verso l'obiettivo: ipertrofia (magro → massiccio), forza (debole → potente, con la cintura da powerlifter), dimagrimento (sovrappeso → asciutto, con metro da sarta), mantenimento (fuori allenamento → medaglia), ricomposizione (morbido → tonico).
 - **5 evoluzioni con nomi per obiettivo**, e l'abbigliamento cambia a ogni passo (dal completo sformato al completo da campione), per esempio: ipertrofia *Fuscello → Pulcino da palestra → Palestrato → Armadio a due ante → Colosso*; forza *Pivello → Ferro in mano → Sasso → Macigno → Titano d'acciaio*; dimagrimento *Morbidone → Sgonfiotto → Scattante → Guizzante → Fulmine*; mantenimento *Pigrone → Si rimette in moto → Costante → Equilibrista → Zen inossidabile*; ricomposizione *Bozzolo → Crisalide → Metamorfosi → Farfalla → Fenice*. Se salti troppi allenamenti ingrassa e il nome diventa buffo (es. «Ferro arrugginito»).
 - **L'aura è un'altra cosa**: si accende solo se fai **tutti gli allenamenti della settimana**. A fine settimana (lunedì 00:00) conta `2 × fatti − previsti`: con 4 allenamenti previsti, 3 fatti = +2; 4 fatti = +4 e un **boost d'aura**; 0 fatti = −4. Più boost di fila, più l'aura a fiamme (stile Dragon Ball) è alta e luminosa, e cambia colore (oro → arancio → azzurro elettrico).
 - Con le aure si sbloccano gli **accessori**: fascia (1 boost), cintura (3), mantello (5), corona (7).
-- Nella Home e nella sessione corrente l'avatar è **animato**: si allena; con una dieta collegata alterna allenamento e pasti sani. Con «riduci movimento» attivo nel telefono resta fermo.
+- Nella Home e nella sessione corrente l'avatar è **animato**: si allena; con una dieta collegata compaiono una mela e, ogni tanto, un cuore verde. Con «riduci movimento» attivo nel telefono resta fermo.
 
 ## Tema e dati
 

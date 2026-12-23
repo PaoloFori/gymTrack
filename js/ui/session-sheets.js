@@ -1,6 +1,7 @@
 /* Finestre e azioni delle sessioni: nuova sessione, scheda, esercizio, copia, chiusura, eliminazione. */
 SHEETS.sess = { html: sessSheet, save: saveSessSheet };
 SHEETS.scheda = { html: schedaSheet, save: saveSchedaSheet, session: true };
+SHEETS.avatar = { html: avatarSheet, save: saveAvatarSheet, session: true };
 SHEETS.es = { html: esSheet, save: saveEsSheet, session: true };
 
 function sessSheet(k) {
@@ -73,23 +74,66 @@ function sessSheet(k) {
     (pf.altezza && pf.eta ? "." : ". Completali nel Profilo per un avatar più fedele.") +
     "</p>";
   b +=
-    '<div class="meta" style="margin:0 0 6px;font-weight:600">Avatar</div><div class="grid3" style="margin-bottom:14px">' +
-    AVK.map(function (t) {
-      return (
-        '<button class="avopt" data-act="pick-tipo" data-t="' +
-        t +
-        '" aria-pressed="' +
-        (k.tipo === t) +
-        '">' +
-        avatarSVG(t, { p: 0 }, { altezza: pf.altezza, peso: k.peso, obiettivo: k.obiettivo }) +
-        "<b>" +
-        AV[t] +
-        "</b></button>"
-      );
-    }).join("") +
-    "</div>";
+    '<div class="meta" style="margin:0;font-weight:600">Movimento dell\'avatar</div>' +
+    movChips("pick-mov", k.mov) +
+    '<div class="meta" style="margin:14px 0 6px;font-weight:600">Avatar</div>' +
+    avatarGrid(k.tipo, { p: 0 }, { altezza: pf.altezza, peso: k.peso, obiettivo: k.obiettivo });
   return sheetShell("Nuova sessione", b, okFoot("Inizia"));
 }
+/* Scelta del movimento: azione = "set-mov" (salva subito) o "pick-mov" (nella finestra aperta). */
+function movChips(azione, cur) {
+  return `<div class="eqs" role="group" aria-label="Movimento">${Object.keys(MOV)
+    .map((m) => {
+      const on = m === (cur || "curl");
+      return `<button class="eq" data-act="${azione}" data-m="${m}" aria-pressed="${on}">${on ? "<span>✓</span> " : ""}${MOV[m]}</button>`;
+    })
+    .join("")}</div>`;
+}
+/* Griglia dei personaggi (azione "pick-tipo"). */
+function avatarGrid(sel, st, ctx) {
+  return `<div class="grid3" style="margin-bottom:14px">${AVK.map(
+    (t) => `<button class="avopt" data-act="pick-tipo" data-t="${t}" aria-pressed="${sel === t}">${avatarSVG(t, st, ctx)}<b>${AV[t]}</b></button>`
+  ).join("")}</div>`;
+}
+/* Cambia avatar e movimento della sessione in corso: forma, aura e storico restano quelli. */
+function avatarSheet(k) {
+  const a = attiva(),
+    g = progress(a),
+    st = { p: g.p, fat: g.fat, aura: g.aura };
+  return sheetShell(
+    "Avatar",
+    `<div class="avstage avprev">${avatarSVG(k.tipo, Object.assign({ anim: "train" }, st), Object.assign({}, a, { mov: k.mov }))}</div>
+    ${movChips("pick-mov", k.mov)}
+    <p class="hint" style="margin:12px 0 10px">Cambia solo l'aspetto: forma, aura e allenamenti della sessione restano gli stessi.</p>
+    ${avatarGrid(k.tipo, { p: g.p, fat: g.fat }, a)}`,
+    `<div class="avfoot">${okFoot()}</div>`
+  );
+}
+function saveAvatarSheet(k) {
+  const a = attiva();
+  a.tipo = k.tipo;
+  a.mov = k.mov;
+  sheet = null;
+  saveApp();
+  render();
+}
+ACT["edit-av"] = function () {
+  const a = attiva();
+  if (!a) return;
+  sheet = { kind: "avatar", tipo: a.tipo, mov: a.mov || "curl" };
+  render();
+};
+ACT["set-mov"] = function (d) {
+  const a = attiva();
+  if (!a || !MOV[d.m]) return;
+  a.mov = d.m;
+  saveApp();
+  render();
+};
+ACT["pick-mov"] = function (d) {
+  sheet.mov = d.m;
+  render();
+};
 function schedaSheet(k) {
   var a = attiva(),
     s = getScheda(a, k.id);
@@ -198,6 +242,7 @@ function saveSessSheet(k) {
     id: uid(),
     nome: String(k.nome || "").trim() || "Sessione " + (S.sessioni.length + 1),
     tipo: k.tipo,
+    mov: k.mov || "curl",
     start: Date.now(),
     mesi: clamp(parseInt(k.mesi, 10) || 2, 1, 12),
     giorni: clamp(Number(k.giorni) || 4, 1, 7),
@@ -323,7 +368,8 @@ ACT["new-sess"] = function (d) {
     mesi: 2,
     giorni: last ? last.giorni : 4,
     peso: S.profile.peso,
-    tipo: last ? last.tipo : "umano"
+    tipo: last ? last.tipo : "umano",
+    mov: (last && last.mov) || "curl"
   };
   render();
 };
