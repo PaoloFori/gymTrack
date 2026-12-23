@@ -103,7 +103,9 @@ Diciannove personaggi in stile anime: uomo, donna, ninja, samurai, oni, strega, 
 - **5 evoluzioni con nomi per obiettivo**, e l'abbigliamento cambia a ogni passo (dal completo sformato al completo da campione), per esempio: ipertrofia *Fuscello → Pulcino da palestra → Palestrato → Armadio a due ante → Colosso*; forza *Pivello → Ferro in mano → Sasso → Macigno → Titano d'acciaio*; dimagrimento *Morbidone → Sgonfiotto → Scattante → Guizzante → Fulmine*; mantenimento *Pigrone → Si rimette in moto → Costante → Equilibrista → Zen inossidabile*; ricomposizione *Bozzolo → Crisalide → Metamorfosi → Farfalla → Fenice*. Se salti troppi allenamenti ingrassa e il nome diventa buffo (es. «Ferro arrugginito»).
 - **L'aura è un'altra cosa**: si accende solo se fai **tutti gli allenamenti della settimana**. A fine settimana (lunedì 00:00) conta `2 × fatti − previsti`: con 4 allenamenti previsti, 3 fatti = +2; 4 fatti = +4 e un **boost d'aura**; 0 fatti = −4. Più boost di fila, più l'aura a fiamme (stile Dragon Ball) è alta e luminosa, e cambia colore (oro → arancio → azzurro elettrico).
 - Con le aure si sbloccano gli **accessori**: fascia (1 boost), cintura (3), mantello (5), corona (7).
-- Nella Home e nella sessione corrente l'avatar è **animato**: si allena; con una dieta collegata compaiono una mela e, ogni tanto, un cuore verde. Con «riduci movimento» attivo nel telefono resta fermo.
+- Nella Home e nella sessione corrente l'avatar è **animato**: si allena; con una dieta collegata arriva la **mascotte**.
+- **Mascotte della dieta**: avocado, broccolo, uovo, banana, carota o mela. Fa gli stessi movimenti dell'avatar, con foglie verdi intorno. Cresce col passare delle settimane a dieta (al massimo dopo 8 settimane, o a fine sessione se dura meno). Si sceglie da **Cambia avatar**; senza dieta non compare.
+- Con «riduci movimento» attivo nel telefono resta fermo.
 
 ## Tema e dati
 

@@ -60,6 +60,13 @@ function normalize(st) {
   st.lastBackup = Number(st.lastBackup) || 0;
   st.sessioni.forEach(function (x) {
     x.schede = Array.isArray(x.schede) ? x.schede : [];
+    /* dieta già collegata prima che esistesse la mascotte: il tempo parte da quando c'erano sia la sessione sia la dieta */
+    if (x.dietId && !x.chiusa && x.dietDal === undefined) {
+      var dt = st.diete.find(function (z) {
+        return z.id === x.dietId;
+      });
+      x.dietDal = Math.max(Number(x.start) || 0, (dt && Number(dt.creata)) || 0) || Date.now();
+    }
   });
   delete st.schede;
   delete st.avatar;

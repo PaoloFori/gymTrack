@@ -102,17 +102,33 @@ function avatarSheet(k) {
     st = { p: g.p, fat: g.fat, aura: g.aura };
   return sheetShell(
     "Avatar",
-    `<div class="avstage avprev">${avatarSVG(k.tipo, Object.assign({ anim: "train" }, st), Object.assign({}, a, { mov: k.mov }))}</div>
+    `<div class="avstage avprev">${avatarSVG(k.tipo, Object.assign({ anim: dietOf(a) ? "diet" : "train" }, st), Object.assign({}, a, { mov: k.mov, masc: k.masc }))}</div>
     ${movChips("pick-mov", k.mov)}
     <p class="hint" style="margin:12px 0 10px">Cambia solo l'aspetto: forma, aura e allenamenti della sessione restano gli stessi.</p>
+    ${mascGrid(k.masc, !!dietOf(a))}
+    <div class="meta" style="margin:0 0 6px;font-weight:600">Personaggio</div>
     ${avatarGrid(k.tipo, { p: g.p, fat: g.fat }, a)}`,
     `<div class="avfoot">${okFoot()}</div>`
   );
+}
+/* Mascotte: si vede solo con una dieta collegata alla sessione. */
+function mascGrid(sel, diet) {
+  const t = '<div class="meta" style="margin:0 0 6px;font-weight:600">Mascotte della dieta</div>';
+  if (!diet)
+    return (
+      t + '<p class="hint" style="margin:0 0 14px">Collega una dieta alla sessione (dalla Home) per avere una mascotte che si allena con te.</p>'
+    );
+  return `${t}<p class="hint" style="margin:0 0 8px">Fa gli stessi movimenti dell'avatar. Più a lungo segui la dieta, più cresce e più foglie compaiono.</p><div class="mascrow">${Object.keys(
+    MASC
+  )
+    .map((m) => `<button class="avopt" data-act="pick-masc" data-m="${m}" aria-pressed="${m === sel}">${AVATAR.mascot(m)}<b>${MASC[m]}</b></button>`)
+    .join("")}</div>`;
 }
 function saveAvatarSheet(k) {
   const a = attiva();
   a.tipo = k.tipo;
   a.mov = k.mov;
+  a.masc = k.masc;
   sheet = null;
   saveApp();
   render();
@@ -120,7 +136,7 @@ function saveAvatarSheet(k) {
 ACT["edit-av"] = function () {
   const a = attiva();
   if (!a) return;
-  sheet = { kind: "avatar", tipo: a.tipo, mov: a.mov || "curl" };
+  sheet = { kind: "avatar", tipo: a.tipo, mov: a.mov || "curl", masc: a.masc || "avocado" };
   render();
 };
 ACT["set-mov"] = function (d) {
@@ -129,6 +145,12 @@ ACT["set-mov"] = function (d) {
   a.mov = d.m;
   saveApp();
   render();
+};
+ACT["pick-masc"] = function (d) {
+  const x = document.querySelector(".mascrow").scrollLeft; // la fila resta dov'era
+  sheet.masc = d.m;
+  render();
+  document.querySelector(".mascrow").scrollLeft = x;
 };
 ACT["pick-mov"] = function (d) {
   sheet.mov = d.m;

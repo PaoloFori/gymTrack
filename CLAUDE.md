@@ -62,6 +62,8 @@ sessione = {
   finale: { P, n, aura, fat, p },   // fotografia dell'avatar alla chiusura (solo se chiusa)
   schede: [ { id, nome, note, esercizi: [ { id, nome, gruppo, serie, reps, rec, note, riscal, sup, gif } ] } ],
   dietId,                       // collegamento alla dieta ("" = nessuna)
+  masc,                         // mascotte della dieta: una chiave di MASC (assente = avocado)
+  dietDal, dietMs,              // tempo a dieta: inizio del periodo in corso (0 = nessuno) e ms dei periodi precedenti (dietClock)
   fatti                         // solo sessioni importate come passate: n. di allenamenti dichiarati
 }
 LOG[i] = { id, ts, sid, schedaId, schedaNome, durMin, durSec, ex: [ { id, nome, sets: [ { kg, reps, w? } ] } ], prs }
@@ -137,6 +139,7 @@ Le chiavi di `regole` sono quelle di `optKeys()` (carne, rossa, pesce, tonno, uo
 - **Movimenti**: nascono da funzioni del tempo `u` in [0,1) (`lift`, `dep`, `floorK`), campionate da `G()`/`partA()`. Per aggiungerne uno: chiave in `MOV` (constants.js), durata e posa ferma in `DUR`/`T0`, gambe in `legJ`, braccia in `tgt`, attrezzi in `sceneBack`/`sceneFront`.
 - **Nuovo personaggio**: voce in `AV`, tavolozza in `PAL`, proporzioni in `SP`, testa in `headHuman`/`headBeast`. Solo personaggi originali, non copie di opere protette.
 - Un avatar animato pesa 120–180 KB di SVG: animarne uno solo per schermata, miniature e griglie restano ferme.
+- **Mascotte e foglie** (solo con `anim: "diet"`): disegno in `MB`, `mascot()` e `leaves()`; stessi tempi dell'avatar. La grandezza viene da `dietGrow(sessione)` (model.js), cioè dal tempo con una dieta collegata, non da ciò che l'utente mangia davvero.
 - Con `anim` le animazioni sono SMIL; restano ferme se l'utente ha «riduci movimento».
 - Le immagini in `docs/avatar-*.png` si rigenerano con una pagina di prova che chiama `avatarSVG` per obiettivo/specie/progresso.
 

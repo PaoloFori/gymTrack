@@ -144,6 +144,7 @@ function saveLocal() {
   if (!CLOUD) scheduleSnap();
 }
 function saveApp() {
+  S.sessioni.forEach(dietClock);
   saveLocal();
   dirty = true;
   clearTimeout(saveT);

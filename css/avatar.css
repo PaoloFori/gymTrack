@@ -39,6 +39,23 @@
   text-transform: uppercase;
 }
 
+/* mascotte della dieta: una fila che scorre di lato */
+.mascrow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -16px 14px;
+  padding: 0 16px 4px;
+}
+
+.mascrow .avopt {
+  flex: 0 0 96px;
+}
+
+.mascrow .avopt svg {
+  height: 84px;
+}
+
 /* finestra «Avatar»: anteprima e tasti restano visibili mentre si scorre la griglia */
 .avstage.avprev svg {
   height: 230px;

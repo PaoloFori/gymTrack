@@ -62,5 +62,7 @@ var AV = {
   cane: "Cane"
 };
 var AVK = Object.keys(AV);
+/* Mascotte della dieta (sessione.masc), disegnate in MB (js/avatar/draw.js). */
+var MASC = { avocado: "Avocado", broccolo: "Broccolo", uovo: "Uovo", banana: "Banana", carota: "Carota", mela: "Mela" };
 /* Movimenti dell'avatar animato (sessione.mov). */
 var MOV = { curl: "Curl", panca: "Panca piana", squat: "Squat", stacchi: "Stacchi da terra", corsa: "Tapis roulant" };

@@ -63,7 +63,9 @@ function supremaCard(a) {
   var g = progress(a),
     d = dietOf(a),
     lv = livello(g, a.obiettivo);
-  var caption = d ? `Si allena e mangia sano: segue la dieta «${esc(d.nome)}».` : "Si allena. Apri la sessione per cambiare personaggio o movimento.";
+  var caption = d
+    ? `Si allena con la mascotte della dieta «${esc(d.nome)}», che cresce settimana dopo settimana.`
+    : "Si allena. Apri la sessione per cambiare personaggio o movimento.";
   var h = `<div class="card suprema"><button class="supbtn" data-act="sup-toggle" aria-expanded="${supOpen}">
     <div class="row" style="margin-bottom:8px"><span class="badge">Il tuo campione</span><span class="meta grow" style="text-align:right">${esc(a.nome)}${d ? " + " + esc(d.nome) : ""}</span></div>
     <div class="avstage">${avatarSVG(a.tipo, { p: g.p, fat: g.fat, aura: g.aura, anim: d ? "diet" : "train" }, a)}</div>

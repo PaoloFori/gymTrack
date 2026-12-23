@@ -146,6 +146,22 @@ function dietFromJson(o) {
 function todayI() {
   return (new Date().getDay() + 6) % 7;
 }
+/* Tempo passato con una dieta collegata: dietDal = inizio del periodo in corso (0 = nessuno), dietMs = periodi precedenti.
+   Se scolleghi la dieta il conto si ferma, se la ricolleghi riprende. Chiamata da saveApp(). */
+function dietClock(x) {
+  if (x.chiusa) return;
+  const now = Date.now();
+  if (x.dietId && !x.dietDal) x.dietDal = now;
+  else if (!x.dietId && x.dietDal) {
+    x.dietMs = (x.dietMs || 0) + Math.max(0, now - x.dietDal);
+    x.dietDal = 0;
+  }
+}
+/* Crescita della mascotte (0-1): piena dopo 8 settimane di dieta, o alla fine della sessione se dura meno. */
+function dietGrow(x) {
+  const ms = (x.dietMs || 0) + (x.dietDal ? Math.max(0, Date.now() - x.dietDal) : 0);
+  return clamp(ms / Math.min(8 * WEEK, Math.max(WEEK, durWeeks(x) * WEEK)), 0, 1);
+}
 function dietOf(x) {
   return x && x.dietId
     ? S.diete.find(function (d) {

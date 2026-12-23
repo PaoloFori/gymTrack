@@ -2252,6 +2252,200 @@ var AVATAR = (function () {
     return wave(kind === "cane" ? 11 : 5, 0.12, x, 222, T(), kind === "cane" ? 7 : 2);
   }
 
+  /* ---------- mascotte della dieta ----------
+     Ogni voce di MB: c colore di braccia e gambe, (x, y) spalla, b disegno del corpo con base a y=-5.
+     Fa lo stesso movimento dell'avatar, sugli stessi tempi (lift, dep, floorK, DUR). */
+  var mFace = (y, k) =>
+      `<g transform="translate(0 ${y}) scale(${k || 1})">` +
+      [-9, 9].map((x) => `<ellipse cx="${x}" rx="3.6" ry="5" fill="${INK}"/><circle cx="${x - 1}" cy="-2" r="1.4" fill="#fff"/>`).join("") +
+      `<path d="M-5 9 Q0 15 5 9Z" fill="#8a2a38" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="-16" cy="7" rx="3" ry="1.8" fill="#ff6f86" opacity=".6"/><ellipse cx="16" cy="7" rx="3" ry="1.8" fill="#ff6f86" opacity=".6"/></g>`,
+    mP = (d, c, w) => P(d, `fill="${c}" stroke="${INK}" stroke-width="${w || 2.6}" stroke-linejoin="round" stroke-linecap="round"`),
+    mBand = (y, w) => mP(`M${-w} ${y} Q0 ${y - 8} ${w} ${y} L${w + 1.5} ${y + 7} Q0 ${y - 1} ${-w - 1.5} ${y + 7}Z`, "#e8412f", 2),
+    mLine = (d, c, w) => P(d, `fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"`);
+  var MB = {
+    avocado: {
+      c: "#5a9a3c",
+      x: 29,
+      y: -44,
+      b: () =>
+        mP(
+          "M0 -112 C16 -112 22 -92 26 -74 C32 -54 36 -44 33 -30 C30 -13 16 -6 0 -6 C-16 -6 -30 -13 -33 -30 C-36 -44 -32 -54 -26 -74 C-22 -92 -16 -112 0 -112Z",
+          "#4d8a35"
+        ) +
+        `<path d="M0 -104 C11 -104 16 -88 20 -72 C26 -54 28 -44 26 -32 C23 -18 13 -13 0 -13 C-13 -13 -23 -18 -26 -32 C-28 -44 -26 -54 -20 -72 C-16 -88 -11 -104 0 -104Z" fill="#dff0a0"/><circle cy="-29" r="13" fill="#9a5a2b" stroke="${INK}" stroke-width="2.2"/><ellipse cx="-4" cy="-34" rx="4" ry="3" fill="#fff" opacity=".5"/>` +
+        mFace(-72) +
+        mBand(-87, 17)
+    },
+    broccolo: {
+      c: "#a5cf6b",
+      x: 17,
+      y: -38,
+      b: () =>
+        mP("M-15 -60 Q-13 -30 -19 -12 Q-10 -5 0 -5 Q10 -5 19 -12 Q13 -30 15 -60Z", "#b5d97a") +
+        mP("M-20 -52 C-44 -48 -50 -72 -34 -82 C-36 -104 -12 -112 -2 -101 C12 -114 36 -104 34 -83 C50 -72 44 -48 20 -52 Q0 -44 -20 -52Z", "#3c9a48") +
+        mLine("M-30 -74 q5 -9 14 -7 M-6 -96 q8 -6 14 1 M22 -82 q9 0 11 8", "#7fd07a", 3.6) +
+        mFace(-66)
+    },
+    uovo: {
+      c: "#f1e4d3",
+      x: 31,
+      y: -38,
+      k: 0.88,
+      b: () =>
+        mP("M0 -98 C20 -98 37 -62 37 -40 C37 -17 20 -5 0 -5 C-20 -5 -37 -17 -37 -40 C-37 -62 -20 -98 0 -98Z", "#fffaf0") +
+        `<circle cy="-28" r="15" fill="#ffb928" stroke="#e08f10" stroke-width="2"/><ellipse cx="-5" cy="-33" rx="4.5" ry="3" fill="#fff" opacity=".7"/>` +
+        mLine("M28 -60 Q33 -44 27 -26", "#e3d3bd", 4) +
+        mFace(-62) +
+        mBand(-78, 20)
+    },
+    banana: {
+      c: "#f3c52e",
+      x: 21,
+      y: -46,
+      b: () =>
+        mP("M-6 -118 L5 -119 L8 -106 C28 -88 32 -36 14 -8 Q2 -2 -11 -8 C-26 -34 -26 -84 -7 -106Z", "#ffd93d") +
+        mLine("M14 -94 C22 -70 22 -36 10 -12", "#d99c17", 3) +
+        mP("M-6 -118 L5 -119 L6 -111 L-6 -110Z", "#8a5a2b", 2) +
+        mFace(-68, 0.92) +
+        mBand(-84, 20)
+    },
+    carota: {
+      c: "#f28a2c",
+      x: 21,
+      y: -52,
+      b: () =>
+        mP(
+          "M0 -92 C-16 -118 -26 -112 -20 -102 C-8 -92 -4 -90 0 -90 C4 -90 8 -92 20 -102 C26 -112 16 -118 0 -92Z M0 -90 C-9 -112 -5 -126 0 -126 C5 -126 9 -112 0 -90Z",
+          "#46b35c",
+          2.4
+        ) +
+        mP("M0 -94 C22 -96 30 -82 26 -62 C22 -38 12 -18 0 -4 C-12 -18 -22 -38 -26 -62 C-30 -82 -22 -96 0 -94Z", "#ff9838") +
+        mLine("M12 -44 h9 M-19 -38 h8 M4 -26 h7", "#d46a14", 2.6) +
+        mFace(-68) +
+        mBand(-84, 22)
+    },
+    mela: {
+      c: "#d63d33",
+      x: 35,
+      y: -40,
+      k: 0.84,
+      b: () =>
+        mP("M0 -76 C-12 -90 -42 -86 -42 -50 C-42 -20 -22 -2 0 -9 C22 -2 42 -20 42 -50 C42 -86 12 -90 0 -76Z", "#ea4b3f") +
+        mLine("M-31 -56 Q-30 -72 -17 -74", "#ffb3a8", 5) +
+        mLine("M0 -76 Q-1 -90 5 -97", INK, 3.4) +
+        mP("M4 -88 Q18 -103 31 -92 Q20 -80 4 -88Z", "#46b35c", 2.2) +
+        mFace(-46)
+    }
+  };
+  /* arto a due segmenti: pts(u) = [attacco, giunto, estremita'] */
+  function mLimb(pts, c, w) {
+    var id = "k" + ++U,
+      d = (u) =>
+        pts(u)
+          .map((p, i) => (i ? "L" : "M") + f(p[0]) + " " + f(p[1]))
+          .join(" "),
+      use = (s, sw) => `<use href="#${id}" fill="none" stroke="${s}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<defs><path id="${id}" d="${d(ANIM ? 0 : T0)}">${ANIM ? an("d", samp(d), DUR) : ""}</path></defs>${use(INK, w + 4.6)}${use(c, w)}`;
+  }
+  function mascot(kind, k) {
+    var B = MB[kind] || MB.avocado,
+      LEG = 17,
+      bar = MOVE === "squat" || MOVE === "stacchi" || MOVE === "panca",
+      sx = B.x,
+      sy = B.y - LEG,
+      floor0 = -11,
+      down = (u) => (MOVE === "squat" ? 12 * dep(u) : MOVE === "stacchi" ? 11 * floorK(u) : MOVE === "corsa" ? 0.8 * VY(u) : 0),
+      press = (u) => 1 - dep(u),
+      own = (d) => (d < 0 ? 0 : 0.5);
+    /* mano, rispetto alla spalla */
+    function hand(u, d) {
+      var l;
+      if (MOVE === "squat") return [d * 9, -4];
+      if (MOVE === "stacchi") return [d * 5, lerp(25, floor0 - sy - down(u), floorK(u))];
+      if (MOVE === "panca") return [d * 8, lerp(16, -7, press(u))];
+      if (MOVE === "corsa") {
+        l = 0.5 - 0.5 * Math.cos(2 * Math.PI * (u + own(d) - 0.9));
+        return [d * lerp(12, 5, l), lerp(20, -1, l)];
+      }
+      l = lift(u + own(d));
+      var a = lerp(0.12, 2.3, l);
+      return [d * (10 + 15 * Math.sin(a) * 0.75), 14 + 15 * Math.cos(a)];
+    }
+    function elbow(u, d) {
+      var h = hand(u, d);
+      if (MOVE === "stacchi") return [h[0] * 0.5 + d * 1.5, h[1] * 0.5];
+      return [d * (MOVE === "panca" ? lerp(17, 14, press(u)) : 13), MOVE === "panca" ? lerp(14, 6, press(u)) : 14];
+    }
+    var legs = [-1, 1]
+      .map((d) => {
+        var foot = (u) => {
+          if (MOVE === "panca") return [d * 17, 0];
+          if (MOVE === "squat") return [d * 14, -3];
+          if (MOVE === "corsa") return [d * 8, key([-2, -2, -3, -6, -14, -19, -16, -8], u + own(d))];
+          return [d * 10, -3];
+        };
+        var pts = (u) => {
+          var F = foot(u),
+            h = [d * 9, -LEG - 7 + down(u)],
+            out = MOVE === "squat" ? 12 * dep(u) : MOVE === "stacchi" ? 6 * floorK(u) : MOVE === "panca" ? 5 : 0;
+          return [h, [(h[0] + F[0]) / 2 + d * out, (h[1] + F[1]) / 2], F];
+        };
+        return (
+          mLimb(pts, B.c, 4.4) +
+          G("translate", (u) => f(foot(u)[0]) + " " + f(foot(u)[1] + 3), mP(`M${-d * 6} 0 Q${-d * 6} -7 0 -7 Q${d * 9} -7 ${d * 10} 0Z`, "#fff", 2.2))
+        );
+      })
+      .join("");
+    var plates = [-1, 1]
+        .map((d) => {
+          var x = sx + 17;
+          return mP(`M${d * x} -11 h${d * 6} v22 h${-d * 6}Z M${d * (x + 6)} -7.5 h${d * 4} v15 h${-d * 4}Z`, "#ffc93c", 2);
+        })
+        .join(""),
+      rod = mLine(`M${-sx - 31} 0 H${sx + 31}`, INK, 5.4) + mLine(`M${-sx - 31} 0 H${sx + 31}`, "#c3cad8", 1.8) + plates,
+      barG = bar ? G("translate", (u) => "0 " + f(sy + hand(u, 1)[1] + (MOVE === "panca" ? 0 : down(u))), rod) : "",
+      DN = (x) => G("translate", (u) => "0 " + f(down(u)), x);
+    var body = DN(
+        G(
+          "scale",
+          (u) => {
+            var q = MOVE === "stacchi" ? 0.1 * floorK(u) : MOVE === "squat" ? 0.05 * dep(u) : 0.012 * breath(u);
+            return (1 + q * 0.5).toFixed(3) + " " + (1 - q).toFixed(3);
+          },
+          `<g transform="translate(0 ${-LEG})">${B.b()}</g>`
+        )
+      ),
+      arms = [-1, 1]
+        .map((d) => {
+          var S0 = [d * sx, sy],
+            pts = (u) => [S0, [S0[0] + elbow(u, d)[0], S0[1] + elbow(u, d)[1]], [S0[0] + hand(u, d)[0], S0[1] + hand(u, d)[1]]],
+            fist = `<circle r="4.6" fill="${B.c}" stroke="${INK}" stroke-width="2"/>`;
+          var tool = MOVE === "curl" ? mLine("M-10 0 H10", INK, 4) + mP("M-14 -6.5 h5.5 v13 h-5.5Z M8.5 -6.5 h5.5 v13 h-5.5Z", "#ffc93c", 2) : "";
+          return [mLimb(pts, B.c, 4.4), G("translate", (u) => f(pts(u)[2][0]) + " " + f(pts(u)[2][1]), tool + fist)];
+        })
+        .reduce((a, x) => [a[0] + x[0], a[1] + x[1]], ["", ""]);
+    var under =
+      MOVE === "panca"
+        ? `<rect x="-62" y="-140" width="124" height="152" rx="14" fill="#1a1030" opacity=".1"/>` +
+          mP("M-15 -128 H15 Q20 -128 20 -123 V-22 Q20 -17 15 -17 H-15 Q-20 -17 -20 -22 V-123 Q-20 -128 -15 -128Z", "#2c3248", 2.2)
+        : MOVE === "corsa"
+          ? mP("M-34 8 L-27 -9 H27 L34 8Z", "#434b68", 2.2) + mP("M-37 5 H37 L38 12 H-38Z", "#46b35c", 2.2)
+          : `<ellipse cy="1" rx="34" ry="6" fill="#1a1030" opacity=".2"/>`;
+    return `<g transform="scale(${f(100 * k * (B.k || 1)) / 100})">${under}${MOVE === "squat" ? barG : ""}${legs}${body}${DN(arms[0])}${bar && MOVE !== "squat" ? barG : ""}${DN(arms[1])}</g>`;
+  }
+  /* foglie dietro all'avatar: n cresce con il tempo passato a dieta */
+  function leaves(n) {
+    var X = [-122, -84, 10, 104, 126, 74, -74, -126],
+      Y = [330, 372, 386, 340, 220, 120, 150, 250],
+      o = "";
+    for (var i = 0; i < n; i++) {
+      var pos = X.map((_, j) => X[(j + i * 2) % 8] + (i % 2 ? 8 : -8) + " " + (Y[(j + i * 2) % 8] - i * 6)),
+        dur = 5 + (i % 3);
+      pos.push(pos[0]);
+      o += `<g transform="translate(${pos[0]})">${ANIM ? anT("translate", pos, dur * 2) : ""}<g transform="rotate(${i * 50})">${ANIM ? anT("rotate", [i * 50, i * 50 + 360], dur) : ""}${mP("M0 -13 C11 -8 11 7 0 14 C-11 7 -11 -8 0 -13Z", ["#58c26a", "#8fdc6a", "#2f9e57"][i % 3], 2)}<path d="M0 -8 V12" stroke="${INK}" stroke-width="1.4" opacity=".6"/></g></g>`;
+    }
+    return `<g transform="translate(${CX} 0)">${o}</g>`;
+  }
   /* ---------- corpo ---------- */
   function draw(kind, o) {
     var O = OB[o.obiettivo] || OB.Ipertrofia,
@@ -3438,14 +3632,22 @@ var AVATAR = (function () {
       );
     }
     var fig = `<g transform="translate(${CX} ${f(400 * (1 - sc))}) scale(${sc.toFixed(3)})"><g transform="translate(0 400)">${G("skewX", (u) => (0.95 * lean(u - 0.01)).toFixed(2), `<g transform="translate(0 -400)">${sceneBack}${cape}${HIP(tl)}${HD(H.back)}${UPR(barBehind)}${out2}${HD(H.front + sweat)}${UPR(arms + puff)}${sceneFront}</g>`)}</g></g>`;
-    /* dieta collegata: una mela accanto ai piedi e, ogni tanto, un cuore verde */
-    var food = o.diet
-      ? `<g transform="translate(-134 404)"><path d="M0 -17 C-5 -21 -15 -20 -15 -10 C-15 -1 -8 5 0 2 C8 5 15 -1 15 -10 C15 -20 5 -21 0 -17Z" fill="#e2453c" stroke="${INK}" stroke-width="2.3"/><path d="M-10 -11 Q-9 -16 -5 -16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M0 -17 Q0 -23 3 -25" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/><path d="M3 -22 Q10 -29 16 -24 Q11 -18 3 -22Z" fill="#46b35c" stroke="${INK}" stroke-width="1.8"/></g><g opacity="0">${A.anim ? an("opacity", [0, 0, 0, 1, 1, 0], 9) + anT("translate", ["84 96", "84 96", "84 96", "84 88", "84 78", "84 70"], 9) : ""}<path d="M0 6 C-14 -4 -8 -15 0 -7 C8 -15 14 -4 0 6Z" fill="#3fbf6d" stroke="${INK}" stroke-width="2"/></g>`
-      : "";
-    var gl = food + (stage >= 4 ? spark(-92, 92, 9, "#fff") + spark(96, 60, 7, "#fff") : "");
-    return `<svg viewBox="-12 -14 324 438" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar">${floor}${MOVE === "panca" ? burst(o.aura, A.anim) : aura(o.aura, A.anim)}${fig}<g transform="translate(${CX} 0)">${gl}</g></svg>`;
+    var gl = stage >= 4 ? spark(-92, 92, 9, "#fff") + spark(96, 60, 7, "#fff") : "";
+    /* dieta collegata: foglie dietro e mascotte a sinistra, che crescono con il tempo (grow 0-1) */
+    var gr = clamp(o.grow || 0, 0, 1),
+      back = o.diet ? leaves(Math.round(lerp(3, 10, gr))) : "",
+      side = o.diet ? `<g transform="translate(-56 ${MOVE === "panca" ? 360 : 402})">${mascot(o.masc, lerp(0.7, 1.15, gr))}</g>` : "";
+    return `<svg viewBox="${o.diet ? "-134 -14 446 438" : "-12 -14 324 438"}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar">${floor}${back}${MOVE === "panca" ? burst(o.aura, A.anim) : aura(o.aura, A.anim)}${fig}<g transform="translate(${CX} 0)">${gl}</g>${side}</svg>`;
   }
-  return { draw: draw, has: (k) => !!PAL[k] };
+  /* mascotte da sola e ferma, per la griglia di scelta */
+  function mascotSVG(kind) {
+    ANIM = false;
+    MOVE = "curl";
+    T0 = 0.31;
+    RIM = null;
+    return `<svg viewBox="-70 -150 140 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mascotte">${mascot(kind, 1)}</svg>`;
+  }
+  return { draw: draw, mascot: mascotSVG, has: (k) => !!PAL[k] };
 })();
 
 function reducedMotion() {
@@ -3470,6 +3672,8 @@ function avatarSVG(kind, st, ctx) {
     peso: num(ctx.peso),
     move: MOV[mov] ? mov : "curl",
     anim: !!st.anim && !reducedMotion(),
-    diet: st.anim === "diet"
+    diet: st.anim === "diet",
+    masc: ctx.masc,
+    grow: st.anim === "diet" ? dietGrow(ctx) : 0
   });
 }
