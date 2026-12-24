@@ -93,6 +93,7 @@ Il piano rispetta le frequenze del JSON (es. pesce almeno 3 volte, carne al mass
 
 - **«?» in alto a destra** in ogni schermata: spiega in poche righe quello che stai guardando.
 - **Benvenuto** alla prima apertura: quattro schermate su sessioni, allenamenti, aura e dieta. Si rivede dal «?».
+- **Riepilogo di fine scheda**: durata, chili, record e un grafico su come stai crescendo in un esercizio. Si condivide come immagine e si riapre dallo storico degli allenamenti.
 - **Riepilogo di fine sessione**: avatar prima e dopo, allenamenti, tonnellate, settimane perfette, record ed esercizi migliorati di più. Si apre quando chiudi una sessione e resta nello storico; si condivide come immagine.
 
 ## Avatar

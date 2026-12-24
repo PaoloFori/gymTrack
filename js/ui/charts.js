@@ -1,4 +1,4 @@
-/* Grafici e riquadri di statistica: linee, record, peso, storico di un esercizio, nuovi record. */
+/* Grafici e riquadri di statistica: linee, record, peso, storico di un esercizio. */
 function lineChart(pts, label) {
   if (pts.length < 2) return '<p class="meta" style="margin:10px 0">Servono almeno due rilevazioni per vedere il grafico.</p>';
   var W = 320,
@@ -233,14 +233,6 @@ function grafHTML() {
     '</p><button class="btn wide" style="margin-top:12px" data-act="close-sheet">Chiudi</button>';
   return sheetShell(k.ex.nome, b, "");
 }
-function prHTML() {
-  var b = '<p class="meta" style="margin:0 0 8px">Hai migliorato il tuo storico:</p>';
-  sheet.prs.forEach(function (q) {
-    b += '<div class="prrow"><b>' + esc(q.nome) + "</b><span>" + esc(q.tipo) + " · " + esc(q.val) + "</span></div>";
-  });
-  return sheetShell("Nuovo record 🏆", b + '<button class="btn primary wide" style="margin-top:14px" data-act="close-sheet">Ottimo!</button>', "");
-}
-
 ACT["hist-m"] = function (d) {
   hm = d.m;
   render();
@@ -260,12 +252,6 @@ ACT["graf-r"] = function (d) {
 
 SHEETS.graf = {
   html: grafHTML,
-  save: function () {
-    closeSheet();
-  }
-};
-SHEETS.pr = {
-  html: prHTML,
   save: function () {
     closeSheet();
   }

@@ -60,7 +60,7 @@ const HELP = {
   workout: {
     t: "Durante l'allenamento",
     r: [
-      ["Come si procede", "Tocca un esercizio, fai le serie e segnale come fatte. Alla fine premi «Fine scheda» per salvare."],
+      ["Come si procede", "Tocca un esercizio, fai le serie e segnale come fatte. Alla fine premi «Fine scheda»: salva e mostra il riepilogo."],
       ["Colori", "Un esercizio completato ha la spunta. Se l'hai iniziato, vedi quante serie hai fatto."],
       ["Schermo acceso", "Tieni l'app aperta: se il telefono va in stand by o passi a un'altra app, l'avviso di fine recupero può non arrivare."],
       ["Se esci per sbaglio", "L'allenamento resta salvato: riapri l'app e continui da dove eri."]

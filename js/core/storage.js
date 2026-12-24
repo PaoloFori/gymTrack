@@ -140,8 +140,11 @@ function loadLocal() {
 }
 function saveLocal() {
   try {
-    localStorage.setItem(LS, JSON.stringify({ S: S, LOG: LOG.slice(0, 400) }));
-  } catch (e) {}
+    localStorage.setItem(LS, JSON.stringify({ S: S, LOG: LOG }));
+  } catch (e) {
+    /* memoria del browser piena: la copia in IndexedDB qui sotto funziona ancora, ma va detto */
+    if (LOG.length) toast("Memoria del browser piena: salva un backup dal Profilo");
+  }
   if (!CLOUD) scheduleSnap();
 }
 function saveApp() {

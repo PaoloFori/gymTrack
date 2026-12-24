@@ -39,10 +39,11 @@ Niente grossi `switch`: ogni modulo registra ciò che gestisce in `core/registry
 - **Viste** (`view.name`): le quattro schede di `TABS` — `home`, `sessioni`, `dieta`, `analisi` — più `profilo` (si apre dalla Home, evidenzia Home), `corrente` (sessione in corso), `sess` (sessione passata,
   con `view.from` = scheda di provenienza, usata da «indietro» e da `tabOf()`), `scheda`, `workout`, `wex` (dettaglio esercizio), `dietad` (dettaglio dieta). `tabOf()` dice quale icona evidenziare; `go(v)` cambia scheda con
   animazione direzionale e lo swipe orizzontale usa lo stesso `go`.
-- **Finestre** (`sheet.kind`): `sess`, `scheda`, `es`, `ai`, `graf`, `pr`, `tema`, `dieta` (`step`: `src` → `gen` → `genout` | `pasti` → `alim` → `cucina`),
+- **Finestre** (`sheet.kind`): `sess`, `scheda`, `es`, `ai`, `graf`, `fatto`, `tema`, `dieta` (`step`: `src` → `gen` → `genout` | `pasti` → `alim` → `cucina`),
   `impsess` (`step`: `src` → `q` → `cur` | `past`), `avatar`, `help`, `welcome`, `riep`.
 - **Guida** (`features/help.js`): `hdr()` aggiunge il «?» se la vista ha una voce in `HELP`; se cambi una schermata aggiorna il testo. Il benvenuto (`WELCOME`) parte solo con app vuota e imposta `S.visto`.
-- **Riepilogo** (`features/recap.js`): `openRecap(id)` alla chiusura e dallo storico; `recapData()` calcola tutto dal `LOG`, `recapPng()` disegna l'immagine da condividere.
+- **Riepilogo** (`features/recap.js`): `openRecap(id)` alla chiusura e dallo storico; `recapData()` calcola tutto dal `LOG`, `recapPng()` disegna l'immagine da condividere (`prepImg`, `imgBase`).
+- **Fine scheda** (`features/workout/done.js`, finestra `fatto`): `openDone(id)` dopo `doFinish()` e dallo storico; `doneStory()` sceglie l'andamento da raccontare.
 - **Tema**: `applyTheme()` calcola i colori da tinta+luminosità (`palVars`) e li scrive come variabili CSS inline su `<html>`; imposta sempre `data-theme`.
 
 ## Modello dei dati
@@ -68,7 +69,7 @@ sessione = {
   dietDal, dietMs,              // tempo a dieta: inizio del periodo in corso (0 = nessuno) e ms dei periodi precedenti (dietClock)
   fatti                         // solo sessioni importate come passate: n. di allenamenti dichiarati
 }
-LOG[i] = { id, ts, sid, schedaId, schedaNome, durMin, durSec, ex: [ { id, nome, sets: [ { kg, reps, w? } ] } ], prs }
+LOG[i] = { id, ts, sid, schedaId, schedaNome, durMin, durSec, ex: [ { id, nome, sets: [ { kg, reps, w? } ] } ], prs, forma: [prima, dopo], boost? }
 ```
 (`w: true` = serie di riscaldamento, esclusa da volume e record; `reps` dell'esercizio è testo libero, es. «6/8» o «10-8-6-X»; `rec` in secondi.)
 
@@ -129,7 +130,7 @@ Le chiavi di `regole` sono quelle di `optKeys()` (carne, rossa, pesce, tonno, uo
 
 ## Persistenza e cloud
 
-- `saveApp()` → `saveLocal()` (localStorage, ultimi 400 allenamenti) + salvataggio cloud se `window.claude` espone lo storage dell'app (`mode = "cloud"`); altrimenti
+- `saveApp()` → `saveLocal()` (localStorage, tutti gli allenamenti; avvisa se la memoria è piena) + salvataggio cloud se `window.claude` espone lo storage dell'app (`mode = "cloud"`); altrimenti
   `scheduleSnap()` crea una copia al giorno in IndexedDB (7 giorni) e `autoRestoreIfEmpty()` recupera da lì se i dati principali sono spariti.
 - Backup manuale: `exportBk()` / `importBk()` (JSON `{ v:2, S, LOG }`).
 - Le GIF sono caricate da `raw.githubusercontent.com` (dataset hasaneyldrm/exercises-dataset) e messe in cache dal service worker.

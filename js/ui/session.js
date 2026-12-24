@@ -142,11 +142,13 @@ function logHTML(l) {
   if (l.nota) h += "<div><i>" + esc(l.nota) + "</i></div>";
   return (
     h +
-    '<button class="btn danger small" style="margin-top:8px" data-act="del-log" data-id="' +
+    '<div class="row" style="margin-top:8px;gap:8px"><button class="btn small" data-act="done" data-id="' +
+    l.id +
+    '">Riepilogo</button><button class="btn danger small" data-act="del-log" data-id="' +
     l.id +
     '">' +
     (armed === "l" + l.id ? "Tocca ancora per eliminare" : "Elimina allenamento") +
-    "</button></div></details>"
+    "</button></div></div></details>"
   );
 }
 function exLogs(ex) {

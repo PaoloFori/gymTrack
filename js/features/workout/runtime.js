@@ -245,6 +245,11 @@ function doFinish(k) {
     prs: prs
   };
   LOG.unshift(entry);
+  if (a) {
+    var g1 = progress(a);
+    entry.forma = [Math.round(g0.P * 10) / 10, Math.round(g1.P * 10) / 10];
+    if (g1.pend && !g0.pend) entry.boost = true;
+  }
   saveLocal();
   if (logCol)
     logCol
@@ -253,21 +258,14 @@ function doFinish(k) {
       .catch(function () {
         toast("Salvato solo su questo dispositivo");
       });
-  var msg = "Allenamento salvato";
-  if (a) {
-    var g1 = progress(a);
-    msg += g1.pend && !g0.pend ? " · settimana completa: boost d'aura!" : " · l'avatar cresce";
-  }
   session = null;
   saveSess();
   wakeOff();
   timer = null;
   view = { name: "corrente" };
   edit = false;
-  sheet = prs.length ? { kind: "pr", prs: prs } : null;
-  render();
+  openDone(entry.id, true);
   window.scrollTo(0, 0);
-  toast(msg);
 }
 
 ACT["start"] = function (d) {

@@ -87,7 +87,7 @@ function recapSheet(k) {
       .join("")}</div>
     ${r.su.length ? `<div class="meta" style="margin:16px 0 2px;font-weight:600">I miglioramenti più grandi</div>${r.su.map((o) => `<div class="prrow"><b>${esc(o.nome)}</b><span>${kgf(o.da)} → ${kgf(o.a)} kg</span></div>`).join("")}` : ""}
     ${d ? `<p class="meta" style="margin:12px 0 0">Con la dieta «${esc(d.nome)}».</p>` : ""}`,
-    `${CLOUD ? "" : `<button class="btn wide" style="margin-top:16px" data-act="recap-share" data-id="${x.id}">Condividi come immagine</button>`}
+    `${CLOUD ? "" : `<button class="btn wide" style="margin-top:16px" data-act="img-share">Condividi come immagine</button>`}
     <div class="grid2" style="margin-top:10px"><button class="btn" data-act="close-sheet">Chiudi</button>${attiva() ? `<button class="btn primary" data-act="open-sess" data-id="${attiva().id}">Sessione in corso</button>` : '<button class="btn primary" data-act="new-sess">Nuova sessione</button>'}</div>`
   );
 }
@@ -95,20 +95,49 @@ SHEETS.riep = { html: recapSheet };
 ACT["recap"] = function (d) {
   openRecap(d.id);
 };
-/* L'immagine si prepara subito: su iPhone la condivisione deve partire appena si tocca il tasto. */
-let recapImg = null;
 function openRecap(id) {
   sheet = { kind: "riep", id: id };
   render();
   const x = S.sessioni.find((q) => q.id === id);
-  recapImg = null;
-  if (x && !CLOUD)
-    recapPng(x).then(
-      (b) => {
-        recapImg = { id: id, blob: b };
-      },
-      () => {}
-    );
+  if (x) prepImg("gymtrack-riepilogo.png", () => recapPng(x));
+}
+/* ---------- immagini da condividere (riepilogo di sessione e di fine scheda) ----------
+   Si preparano appena si apre la finestra: su iPhone la condivisione deve partire subito dopo il tocco. */
+let shareImg = null;
+function prepImg(nome, make) {
+  const cur = (shareImg = { nome: nome, make: make, blob: null });
+  if (CLOUD) return;
+  make().then(
+    (b) => {
+      cur.blob = b;
+    },
+    () => {}
+  );
+}
+/* Tela 1080×1350 con sfondo scuro. T(testo, x, y, corpo, colore, allineamento, titolo? («num» = senza maiuscole), larghezza massima). */
+async function imgBase() {
+  const cv = document.createElement("canvas"),
+    c = cv.getContext("2d"),
+    X = 1080,
+    Y = 1350,
+    acc = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2b4fe0";
+  cv.width = X;
+  cv.height = Y;
+  try {
+    await Promise.all([document.fonts.load('700 80px "Barlow Condensed"'), document.fonts.load('600 30px "Public Sans"')]);
+  } catch (e) {}
+  c.fillStyle = "#10151f";
+  c.fillRect(0, 0, X, Y);
+  const T = (t, px, py, size, col, al, disp, max) => {
+    c.font = disp ? `700 ${size}px "Barlow Condensed","Arial Narrow",sans-serif` : `600 ${size}px "Public Sans",system-ui,sans-serif`;
+    c.fillStyle = col;
+    c.textAlign = al || "left";
+    c.fillText(disp && disp !== "num" ? String(t).toUpperCase() : t, px, py, max || X - 120);
+  };
+  return { cv, c, T, acc, X, Y };
+}
+function imgBlob(cv) {
+  return new Promise((ok, ko) => cv.toBlob((b) => (b ? ok(b) : ko(new Error("immagine non creata"))), "image/png"));
 }
 function svgImg(svg, h) {
   return new Promise((ok, ko) => {
@@ -123,27 +152,9 @@ function svgImg(svg, h) {
 }
 async function recapPng(x) {
   const r = recapData(x),
-    cv = document.createElement("canvas"),
-    c = cv.getContext("2d"),
-    css = getComputedStyle(document.documentElement),
-    acc = css.getPropertyValue("--accent").trim() || "#2b4fe0",
-    X = 1080,
-    Y = 1350;
-  cv.width = X;
-  cv.height = Y;
-  const A = await svgImg(avatarSVG(x.tipo, { p: 0 }, x), 430),
+    { cv, c, T, acc, X } = await imgBase(),
+    A = await svgImg(avatarSVG(x.tipo, { p: 0 }, x), 430),
     Z = await svgImg(avatarSVG(x.tipo, Object.assign({ mov: x.mov }, r.st), x), 700);
-  try {
-    await Promise.all([document.fonts.load('700 80px "Barlow Condensed"'), document.fonts.load('600 30px "Public Sans"')]);
-  } catch (e) {}
-  const T = (t, px, py, size, col, al, disp, max) => {
-    c.font = disp ? `700 ${size}px "Barlow Condensed","Arial Narrow",sans-serif` : `600 ${size}px "Public Sans",system-ui,sans-serif`;
-    c.fillStyle = col;
-    c.textAlign = al || "left";
-    c.fillText(disp ? String(t).toUpperCase() : t, px, py, max || X - 120);
-  };
-  c.fillStyle = "#10151f";
-  c.fillRect(0, 0, X, Y);
   c.fillStyle = "#e4eaf4";
   c.fillRect(0, 250, X, 720);
   c.fillStyle = acc;
@@ -165,12 +176,13 @@ async function recapPng(x) {
   if (r.su[0]) T(`${r.su[0].nome}: da ${kgf(r.su[0].da)} a ${kgf(r.su[0].a)} kg`, 60, 1232, 38, "#fff");
   T("GymTrack", 60, 1300, 40, "#aeb9cc", "left", true);
   T(`Forma ${r.P} su 100`, X - 60, 1300, 32, "#aeb9cc", "right");
-  return new Promise((ok, ko) => cv.toBlob((b) => (b ? ok(b) : ko(new Error("immagine non creata"))), "image/png"));
+  return imgBlob(cv);
 }
-ACT["recap-share"] = function (d) {
-  const x = S.sessioni.find((q) => q.id === d.id);
-  const go2 = (blob) => {
-    const f = new File([blob], "gymtrack-riepilogo.png", { type: "image/png" });
+ACT["img-share"] = function () {
+  const q = shareImg;
+  if (!q) return;
+  const send = (blob) => {
+    const f = new File([blob], q.nome, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [f] })) {
       navigator.share({ files: [f] }).catch(() => {});
       return;
@@ -185,6 +197,6 @@ ACT["recap-share"] = function (d) {
     setTimeout(() => URL.revokeObjectURL(u), 2000);
     toast("Immagine scaricata");
   };
-  if (recapImg && recapImg.id === d.id) go2(recapImg.blob);
-  else recapPng(x).then(go2, () => toast("Immagine non riuscita, riprova"));
+  if (q.blob) send(q.blob);
+  else q.make().then(send, () => toast("Immagine non riuscita, riprova"));
 };
