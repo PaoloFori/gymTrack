@@ -10,11 +10,12 @@ function stimaSettimane(c) {
   if (o === "Ricomposizione") return 28 + (bmi > 27 ? 4 : 0);
   return 24 + (bmi < 18.5 ? 6 : 0);
 }
-function progress(a) {
+/* «at» = istante in cui guardare la sessione (predefinito: adesso). perf = settimane perfette. */
+function progress(a, at) {
   var D = durWeeks(a),
     target = Number(a.giorni) || 4,
     end = endOf(a),
-    now = Date.now(),
+    now = at || Date.now(),
     over = now >= end,
     ws0 = wsOf(a.start);
   var M = Math.max(1, Math.round(target * D)),
@@ -37,6 +38,7 @@ function progress(a) {
   }
   var B = 0,
     A = 0,
+    perf = 0,
     lastW = null,
     minB = -3 * target;
   for (var j = 0; j < n; j++) {
@@ -45,6 +47,7 @@ function progress(a) {
       g = 2 * cc - t,
       perfect = cc >= t;
     B = clamp(B + g, minB, M);
+    if (perfect) perf++;
     if (perfect) A++;
     else A = cc === 0 ? 0 : Math.max(0, A - 1);
     lastW = { c: cc, t: t, g: g, perfect: perfect };
@@ -61,6 +64,7 @@ function progress(a) {
     fat: clamp(-Bd / (2 * target), 0, 1),
     aura: A + (pend ? 1 : 0),
     pend: pend,
+    perf: perf + (pend ? 1 : 0),
     thisC: cc2,
     thisT: tc,
     lastW: lastW,

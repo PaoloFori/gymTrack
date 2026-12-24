@@ -89,6 +89,12 @@ Poi tre passi:
 
 Il piano rispetta le frequenze del JSON (es. pesce almeno 3 volte, carne al massimo 5, legumi, uova…) e varia le alternative. La **lista della spesa** somma le quantità della settimana (a crudo) e ha la spunta «preso». Una dieta può servire più sessioni; una sessione può non avere dieta. Il **collegamento** si cambia dalla Home.
 
+## Guida e riepilogo
+
+- **«?» in alto a destra** in ogni schermata: spiega in poche righe quello che stai guardando.
+- **Benvenuto** alla prima apertura: quattro schermate su sessioni, allenamenti, aura e dieta. Si rivede dal «?».
+- **Riepilogo di fine sessione**: avatar prima e dopo, allenamenti, tonnellate, settimane perfette, record ed esercizi migliorati di più. Si apre quando chiudi una sessione e resta nello storico; si condivide come immagine.
+
 ## Avatar
 
 <p>

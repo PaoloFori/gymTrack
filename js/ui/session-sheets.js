@@ -366,6 +366,7 @@ ACT["open-sess"] = function (d) {
     return q.id === d.id;
   });
   if (!xs) return;
+  sheet = null; // si può arrivare qui dal riepilogo
   var fromTab = TABS.some(function (t) {
     return t.v === view.name;
   })
@@ -411,7 +412,8 @@ ACT["close-sess"] = function (d) {
   view = { name: "sessioni" };
   render();
   window.scrollTo(0, 0);
-  toast("Sessione salvata nell'archivio");
+  if (g.tot) openRecap(cur.id);
+  else toast("Sessione salvata nell'archivio");
 };
 ACT["new-scheda"] = function (d) {
   sheet = { kind: "scheda", mode: "new" };

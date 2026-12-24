@@ -3,7 +3,10 @@ loadLocal();
 applyTheme();
 restoreSess();
 render();
-initCloud();
+/* il benvenuto aspetta che siano arrivati eventuali dati dal cloud o dalle copie automatiche */
+initCloud().then(function () {
+  setTimeout(welcomeMaybe, 500);
+});
 notifStart();
 if (!CLOUD) {
   try {

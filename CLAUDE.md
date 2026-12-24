@@ -40,7 +40,9 @@ Niente grossi `switch`: ogni modulo registra ciò che gestisce in `core/registry
   con `view.from` = scheda di provenienza, usata da «indietro» e da `tabOf()`), `scheda`, `workout`, `wex` (dettaglio esercizio), `dietad` (dettaglio dieta). `tabOf()` dice quale icona evidenziare; `go(v)` cambia scheda con
   animazione direzionale e lo swipe orizzontale usa lo stesso `go`.
 - **Finestre** (`sheet.kind`): `sess`, `scheda`, `es`, `ai`, `graf`, `pr`, `tema`, `dieta` (`step`: `src` → `gen` → `genout` | `pasti` → `alim` → `cucina`),
-  `impsess` (`step`: `src` → `q` → `cur` | `past`).
+  `impsess` (`step`: `src` → `q` → `cur` | `past`), `avatar`, `help`, `welcome`, `riep`.
+- **Guida** (`features/help.js`): `hdr()` aggiunge il «?» se la vista ha una voce in `HELP`; se cambi una schermata aggiorna il testo. Il benvenuto (`WELCOME`) parte solo con app vuota e imposta `S.visto`.
+- **Riepilogo** (`features/recap.js`): `openRecap(id)` alla chiusura e dallo storico; `recapData()` calcola tutto dal `LOG`, `recapPng()` disegna l'immagine da condividere.
 - **Tema**: `applyTheme()` calcola i colori da tinta+luminosità (`palVars`) e li scrive come variabili CSS inline su `<html>`; imposta sempre `data-theme`.
 
 ## Modello dei dati

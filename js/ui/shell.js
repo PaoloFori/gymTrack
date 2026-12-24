@@ -10,6 +10,7 @@ function hdr(title, sub, back, extra) {
     (sub ? '<div class="sub">' + esc(sub) + "</div>" : "") +
     "</div>" +
     (extra || "") +
+    helpBtn() +
     "</div>"
   );
 }

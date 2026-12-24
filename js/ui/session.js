@@ -218,7 +218,8 @@ function vSess() {
     '</b><span>t sollevate</span></div><div class="card stat"><b>' +
     x.schede.length +
     "</b><span>schede</span></div></div>";
-  if (!x.chiusa) h += '<button class="btn primary wide" data-act="open-sess" data-id="' + x.id + '">Vai alla sessione in corso</button>';
+  if (x.chiusa) h += '<button class="btn primary wide" data-act="recap" data-id="' + x.id + '">Vedi il riepilogo</button>';
+  else h += '<button class="btn primary wide" data-act="open-sess" data-id="' + x.id + '">Vai alla sessione in corso</button>';
   if (x.schede.length) {
     h += '<div class="meta" style="margin:6px 0 0;font-weight:600">Schede</div>';
     x.schede.forEach(function (sc) {
@@ -269,7 +270,7 @@ function vCorrente() {
     h +=
       '<div class="banner exp"><b>Sessione terminata</b>Forma finale ' +
       Math.round(g.P) +
-      '. Chiudila per salvare l\'avatar nel tuo profilo e iniziare una nuova sessione.<br><button class="btn primary small" style="margin-top:8px" data-act="close-sess">Chiudi sessione</button></div>';
+      '. Chiudila per vedere com\'è andata e iniziarne un\'altra. L\'avatar resta nello storico.<br><button class="btn primary small" style="margin-top:8px" data-act="close-sess">Chiudi e vedi il riepilogo</button></div>';
   else if (left <= 14)
     h +=
       '<div class="banner"><b>La sessione finisce tra ' +

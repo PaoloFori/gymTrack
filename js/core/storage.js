@@ -121,6 +121,7 @@ function autoRestoreIfEmpty() {
       LOG = Array.isArray(o.LOG) ? o.LOG : [];
       saveLocal();
       restoreSess();
+      if (sheet && sheet.kind === "welcome") sheet = null;
       render();
       toast("Dati recuperati dal backup automatico");
     } catch (e) {}

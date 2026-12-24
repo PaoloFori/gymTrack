@@ -1,0 +1,145 @@
+/* Guida «?», benvenuto e riepilogo di fine sessione. */
+.qm {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 18px/1 var(--body);
+  cursor: pointer;
+}
+
+.help {
+  margin: 0 0 18px;
+}
+
+.help dt {
+  font-weight: 600;
+}
+
+.help dd {
+  margin: 2px 0 14px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.wel {
+  text-align: center;
+}
+
+.wel h2 {
+  margin: 18px 0 8px;
+}
+
+.wel p {
+  margin: 0 auto;
+  max-width: 34ch;
+  min-height: 6em;
+  line-height: 1.5;
+}
+
+.welrow {
+  display: flex;
+  justify-content: center;
+}
+
+.welrow svg {
+  width: 32%;
+  height: 210px;
+}
+
+.wel .avstage {
+  min-height: 300px;
+  align-items: center;
+}
+
+.weldots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+
+.weldots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.weldots i.on {
+  width: 24px;
+  background: var(--accent);
+}
+
+.welskip {
+  margin-top: 8px;
+  border-color: transparent;
+  background: none;
+}
+
+.recav {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  background: var(--surface2);
+}
+
+.recav figure {
+  flex: 1 1 36%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.recav figure.fin {
+  flex-basis: 60%;
+}
+
+.recav svg {
+  display: block;
+  width: 100%;
+  height: 130px;
+}
+
+.recav .fin svg {
+  height: 240px;
+}
+
+.recav > span {
+  align-self: center;
+  font-size: 30px;
+  color: var(--muted);
+}
+
+.recav figcaption {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.recav .fin figcaption {
+  font-size: 24px;
+}
+
+.recav small {
+  display: block;
+  margin-top: 3px;
+  font: 500 12px/1.3 var(--body);
+  color: var(--muted);
+  text-transform: none;
+}
+
+.rectxt {
+  margin: 14px 0;
+  line-height: 1.5;
+}
